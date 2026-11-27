@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bqt3uck14ktrh"]
+
+[ext_resource type="Script" uid="uid://cu3om71ly3qlr" path="res://Entities/Enemies/egg.gd" id="1_uv1sk"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dumyf"]
+radius = 0.075683594
+height = 0.23461914
+
+[node name="Egg" type="Node3D" unique_id=962567375]
+script = ExtResource("1_uv1sk")
+
+[node name="HatchingTimer" type="Timer" parent="." unique_id=2028301059]
+wait_time = 20.0
+one_shot = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=590164061]
+transform = Transform3D(2.035, 0, 0, 0, 2.035, 0, 0, 0, 2.035, -0.001, 0.2398732, 0)
+mesh = SubResource("CapsuleMesh_dumyf")
+
+[connection signal="timeout" from="HatchingTimer" to="." method="_on_hatching_timer_timeout"]

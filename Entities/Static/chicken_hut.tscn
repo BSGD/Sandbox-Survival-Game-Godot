@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bv4rirmi26u3k"]
+
+[ext_resource type="PackedScene" uid="uid://dx2dmessf07qj" path="res://Entities/Static/nest.tscn" id="1_u1vw3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_k7mbj"]
+size = Vector3(1.6827393, 0.09838867, 3.4575195)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dumyf"]
+top_radius = 0.33935547
+bottom_radius = 0.33935547
+height = 0.001
+
+[node name="ChickenHut" type="Node3D" unique_id=151402662]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1728152167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34136963, 0.08516419, -1.2287598)
+mesh = SubResource("BoxMesh_k7mbj")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=235554404]
+transform = Transform3D(1, 0, 0, 0, 0.99999946, -0.0010248979, 0, 0.0010248979, 0.99999946, 0.04445076, 0.22310877, -2.0047045)
+mesh = SubResource("CylinderMesh_dumyf")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=57986156]
+transform = Transform3D(1, 0, 0, 0, 0.99999946, -0.0010248979, 0, 0.0010248979, 0.99999946, 0.87736523, 0.22310877, -2.0047045)
+mesh = SubResource("CylinderMesh_dumyf")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=342778841]
+transform = Transform3D(1, 0, 0, 0, 0.99999946, -0.0010248979, 0, 0.0010248979, 0.99999946, 0.87736523, 0.22310877, -1.1041316)
+mesh = SubResource("CylinderMesh_dumyf")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=2110937603]
+transform = Transform3D(1, 0, 0, 0, 0.99999946, -0.0010248979, 0, 0.0010248979, 0.99999946, 0.031193376, 0.22310877, -1.1041316)
+mesh = SubResource("CylinderMesh_dumyf")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=323466375]
+transform = Transform3D(1, 0, 0, 0, 0.99999946, -0.0010248979, 0, 0.0010248979, 0.99999946, 0.031193376, 0.22310877, -0.23473835)
+mesh = SubResource("CylinderMesh_dumyf")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=930082684]
+transform = Transform3D(1, 0, 0, 0, 0.99999946, -0.0010248979, 0, 0.0010248979, 0.99999946, 0.7570237, 0.22310877, -0.23473835)
+mesh = SubResource("CylinderMesh_dumyf")
+
+[node name="Nest1" parent="." unique_id=1932682668 instance=ExtResource("1_u1vw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048568606, 0, -0.20038652)
+
+[node name="Nest2" parent="." unique_id=1203201754 instance=ExtResource("1_u1vw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7429242, 0, -0.20038652)
+
+[node name="Nest3" parent="." unique_id=2011261282 instance=ExtResource("1_u1vw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7429242, 0, -1.1231787)
+
+[node name="Nest4" parent="." unique_id=193107489 instance=ExtResource("1_u1vw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08027172, 0, -1.1231787)
+
+[node name="Nest5" parent="." unique_id=158987570 instance=ExtResource("1_u1vw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08027172, 0, -2.1688604)
+
+[node name="Nest6" parent="." unique_id=58864305 instance=ExtResource("1_u1vw3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84184647, 0, -2.1688604)

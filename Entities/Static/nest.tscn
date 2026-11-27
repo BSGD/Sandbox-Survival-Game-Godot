@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dx2dmessf07qj"]
+
+[ext_resource type="Script" uid="uid://qxmejyjkj6lp" path="res://Entities/Static/nest.gd" id="1_dgy4n"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dumyf"]
+height = 0.1875
+radius = 0.30859375
+
+[node name="Nest1" type="Area3D" unique_id=1932682668 groups=["Nests"]]
+script = ExtResource("1_dgy4n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=528653196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07031649, 0.035835743, -0.15845531)
+shape = SubResource("CylinderShape3D_dumyf")
+
+[node name="Timer" type="Timer" parent="." unique_id=596334733]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
