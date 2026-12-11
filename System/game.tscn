@@ -28,7 +28,6 @@
 [ext_resource type="Script" uid="uid://dhsdihu7sdjgd" path="res://System/chicken_spawner.gd" id="14_28reu"]
 [ext_resource type="PackedScene" uid="uid://weapon12345" path="res://Entities/Items/axe.tscn" id="14_sn4t7"]
 [ext_resource type="PackedScene" uid="uid://dbqkrm7m8hbps" path="res://Entities/Items/Resources/gold.tscn" id="20_dohvh"]
-[ext_resource type="PackedScene" uid="uid://bv4rirmi26u3k" path="res://Entities/Static/chicken_hut.tscn" id="20_wrxsn"]
 [ext_resource type="PackedScene" uid="uid://b28s5pwbopplq" path="res://Assets/Structures/table_medium.fbx" id="25_qhut8"]
 [ext_resource type="PackedScene" uid="uid://j32onqcojc85" path="res://Entities/Items/Food/lettuce.tscn" id="26_shayi"]
 [ext_resource type="PackedScene" uid="uid://dblueprint01" path="res://Entities/Static/StructurePlacement/blueprint.tscn" id="27_a0tds"]
@@ -192,9 +191,6 @@ transform = Transform3D(5, 0, 0, 0, 1.3566836, 0, 0, 0, 5, 4.4313674, 4.5175805,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3653965, 4.6220984, -57.663197)
 point_a = Vector3(4.365, 4.622, -35.7)
 point_b = Vector3(4.365, 4.622, -57.5)
-
-[node name="ChickenHut" parent="Baseplate" unique_id=151402662 instance=ExtResource("20_wrxsn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.072307, 0, 0)
 
 [node name="Weapon2" parent="Baseplate" unique_id=574734091 instance=ExtResource("14_sn4t7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5361812, 0.25, -46.634407)
