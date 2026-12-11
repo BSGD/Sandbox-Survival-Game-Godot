@@ -9,7 +9,6 @@
 script = ExtResource("3_cost")
 item_scene = ExtResource("4_iron")
 item_name = "Iron"
-metadata/_custom_type_script = "res://Entities/Static/StructurePlacement/item_cost.gd"
 
 [resource]
 script = ExtResource("1_data")
