@@ -7,6 +7,7 @@ class_name Enemy
 @export var attack_cooldown: float = 1.2   # Minimum time between attacks
 @export var attack_speed: float = 0.5      # Time enemy pauses before hitting
 
+
 var player: Player
 var last_attack_time: float = -999.0
 var attacking: bool = false               # True while winding up attack

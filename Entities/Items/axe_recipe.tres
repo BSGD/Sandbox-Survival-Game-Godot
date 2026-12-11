@@ -8,6 +8,7 @@
 [sub_resource type="Resource" id="Resource_edp86"]
 script = ExtResource("1_gioib")
 item_scene = ExtResource("2_edp86")
+item_name = "Iron"
 metadata/_custom_type_script = "uid://cfjmidbmmxl08"
 
 [resource]

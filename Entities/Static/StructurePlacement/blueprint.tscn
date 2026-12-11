@@ -6,13 +6,14 @@
 [ext_resource type="Resource" uid="uid://banvildata01" path="res://Entities/Static/Workstations/Anvil.tres" id="3_anvil"]
 [ext_resource type="Resource" uid="uid://5t8akfdhrk6g" path="res://Entities/Static/Workstations/Grindstone.tres" id="4_grindstone"]
 [ext_resource type="Resource" uid="uid://cxelhxq83yldy" path="res://Entities/Static/Workstations/Crafter.tres" id="5_u6s2g"]
+[ext_resource type="Resource" uid="uid://buj6m3iai4pja" path="res://Entities/Static/chicken_hut.tres" id="6_ik6st"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bp"]
 size = Vector3(6, 0.1, 6)
 
 [node name="Blueprint" type="StaticBody3D" unique_id=2051845510]
 script = ExtResource("1_bp")
-available_structures = Array[ExtResource("2_y7wwi")]([ExtResource("3_anvil"), ExtResource("4_grindstone"), ExtResource("5_u6s2g")])
+available_structures = Array[ExtResource("2_y7wwi")]([ExtResource("3_anvil"), ExtResource("4_grindstone"), ExtResource("5_u6s2g"), ExtResource("6_ik6st")])
 footprint_size = Vector2(6, 6)
 
 [node name="MeshRoot" type="Node3D" parent="." unique_id=1429151353]
