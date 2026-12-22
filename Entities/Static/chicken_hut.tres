@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StructureData" format=3 uid="uid://buj6m3iai4pja"]
+
+[ext_resource type="Script" uid="uid://cfjmidbmmxl08" path="res://Entities/Static/StructurePlacement/item_cost.gd" id="1_pkxqt"]
+[ext_resource type="PackedScene" uid="uid://do7frrkle3bb4" path="res://Entities/Items/Resources/log.tscn" id="2_pkxqt"]
+[ext_resource type="PackedScene" uid="uid://bv4rirmi26u3k" path="res://Entities/Static/chicken_hut.tscn" id="3_yxegt"]
+[ext_resource type="Script" uid="uid://nodqkrkbmu2y" path="res://System/Construction/structure_data.gd" id="4_t1lc7"]
+
+[sub_resource type="Resource" id="Resource_x6rp3"]
+script = ExtResource("1_pkxqt")
+item_scene = ExtResource("2_pkxqt")
+item_name = "Wood Log"
+metadata/_custom_type_script = "uid://cfjmidbmmxl08"
+
+[resource]
+script = ExtResource("4_t1lc7")
+display_name = "Chicken Hut"
+output_scene = ExtResource("3_yxegt")
+cost = Array[ExtResource("1_pkxqt")]([SubResource("Resource_x6rp3")])
+metadata/_custom_type_script = "uid://nodqkrkbmu2y"
