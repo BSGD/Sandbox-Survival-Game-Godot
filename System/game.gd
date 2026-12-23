@@ -3,11 +3,11 @@ extends Node3D
 @export var egg_scene: PackedScene
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
-	for node in get_tree().get_nodes_in_group("chicken"):
+	for node in get_tree().get_nodes_in_group("PassiveMobs"):
 		_try_connect_chicken(node)
 
 func _on_node_added(node: Node) -> void:
-	if node.is_in_group("chicken"):
+	if node.is_in_group("PassiveMobs"):
 		_try_connect_chicken(node)
 
 func _try_connect_chicken(chicken: Node) -> void:

@@ -13,6 +13,7 @@ metadata/_custom_type_script = "uid://cfjmidbmmxl08"
 
 [resource]
 script = ExtResource("4_t1lc7")
+collision_half_extents = Vector3(0, 0, 0)
 display_name = "Chicken Hut"
 output_scene = ExtResource("3_yxegt")
 cost = Array[ExtResource("1_pkxqt")]([SubResource("Resource_x6rp3")])

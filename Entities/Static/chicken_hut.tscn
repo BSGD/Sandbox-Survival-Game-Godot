@@ -1,29 +1,37 @@
 [gd_scene format=3 uid="uid://bv4rirmi26u3k"]
 
 [ext_resource type="PackedScene" uid="uid://dx2dmessf07qj" path="res://Entities/Static/nest.tscn" id="1_u1vw3"]
+[ext_resource type="PackedScene" uid="uid://tb6u72k4w021" path="res://Assets/SM_Chicken_Coop.glb" id="2_gsjtg"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_k7mbj"]
 size = Vector3(1.6827393, 0.09838867, 3.4575195)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_gsjtg"]
+size = Vector3(4, 1, 4)
+
 [node name="ChickenHut" type="Node3D" unique_id=151402662]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1728152167]
+visible = false
 mesh = SubResource("BoxMesh_k7mbj")
 
 [node name="Nest1" parent="." unique_id=1932682668 instance=ExtResource("1_u1vw3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42743528, -0.03612411, 0.97238016)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42743528, -0.03612411, 0.5399015)
 
 [node name="Nest2" parent="." unique_id=1203201754 instance=ExtResource("1_u1vw3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36405754, -0.03612411, 0.97238016)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36405754, -0.03612411, 0.5399015)
 
 [node name="Nest3" parent="." unique_id=2011261282 instance=ExtResource("1_u1vw3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36405754, -0.03612411, 0.049587965)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36405754, -0.03612411, -0.3828907)
 
 [node name="Nest4" parent="." unique_id=193107489 instance=ExtResource("1_u1vw3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4591384, -0.03612411, 0.049587965)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4591384, -0.03612411, -0.3828907)
 
-[node name="Nest5" parent="." unique_id=158987570 instance=ExtResource("1_u1vw3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4591384, -0.03612411, -0.99609375)
+[node name="SM_Chicken_Coop2" parent="." unique_id=1760055542 instance=ExtResource("2_gsjtg")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, -2, 0)
 
-[node name="Nest6" parent="." unique_id=58864305 instance=ExtResource("1_u1vw3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4629798, -0.03612411, -0.99609375)
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=116861906]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2095934605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+shape = SubResource("BoxShape3D_gsjtg")
