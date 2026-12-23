@@ -1,7 +1,9 @@
 [gd_scene format=4 uid="uid://bbb86161r06pu"]
 
 [ext_resource type="Texture2D" uid="uid://bokfpbk3trh2x" path="res://System/baseplate.png" id="1_60anv"]
+[ext_resource type="Script" uid="uid://dlk50itqh6e8b" path="res://System/game.gd" id="1_wrxsn"]
 [ext_resource type="PackedScene" uid="uid://d4ldv0ub3v6fv" path="res://Static/block.tscn" id="2_6cn8s"]
+[ext_resource type="PackedScene" uid="uid://bqt3uck14ktrh" path="res://Entities/Enemies/egg.tscn" id="2_11vt0"]
 [ext_resource type="PackedScene" uid="uid://4lal0ebmn7xn" path="res://System/Player/player.tscn" id="2_nhfnx"]
 [ext_resource type="PackedScene" uid="uid://eajv0uicb6od" path="res://Entities/Items/Resources/copper.tscn" id="3_kbtla"]
 [ext_resource type="Script" uid="uid://bl68yulxt5mxt" path="res://System/Inventory/item_holder.gd" id="4_07b1n"]
@@ -113,6 +115,8 @@ ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 1.53
 
 [node name="Game" type="Node3D" unique_id=593903704]
+script = ExtResource("1_wrxsn")
+egg_scene = ExtResource("2_11vt0")
 
 [node name="Baseplate" type="StaticBody3D" parent="." unique_id=817767152]
 

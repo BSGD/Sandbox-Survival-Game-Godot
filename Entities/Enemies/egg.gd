@@ -1,12 +1,18 @@
 extends Node3D
 
-@onready var game: Node3D =  $"../../.."
 @onready var hatching_timer: Timer = $HatchingTimer
-const CHICKEN_SCENE = preload("uid://lb6rl0brdibr")
+@export var CHICKEN_SCENE: PackedScene
+
+var game: Node
 
 func _ready() -> void:
+	game = get_tree().current_scene
+	if game == null:
+		var candidate := get_node_or_null("../../..")
+		game = candidate if candidate != null else get_parent()
+
 	hatching_timer.start(randi_range(15, 30))
-	print(game)
+	print("Egg parent target: ", game)
 
 func _on_hatching_timer_timeout() -> void:
 	spawn_chicken()

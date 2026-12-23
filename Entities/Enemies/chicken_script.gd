@@ -1,117 +1,203 @@
 extends CharacterBody3D
-#Copy pasted from original enemy script, changes are that chickens will move to nests to go hatch eggs
 
-@export var speed: float = 5.0          # Enemy moves faster than player
-@export var attack_damage: float = 0
-@export var attack_range: float = 1.5
-@export var attack_cooldown: float = 1.2   # Minimum time between attacks
-@export var attack_speed: float = 0.5      # Time enemy pauses before hitting
+enum State { WANDER, GOING_TO_NEST, HATCHING, DEAD }
 
+@export var speed: float = 2.5
+@export var wander_radius: float = 8.0
+@export var wander_wait_min: float = 1.0
+@export var wander_wait_max: float = 3.5
 
-var player: Player
-var last_attack_time: float = -999.0
-var attacking: bool = false               # True while winding up attack
+@export var nest_group: StringName = &"Nests"
+@export var nest_arrival_distance: float = 1.2
+@export var hatch_interval_min: float = 15.0
+@export var hatch_interval_max: float = 30.0
+@export var hatch_duration: float = 4.0
+@export var egg_scene: PackedScene # Optional: assign in Inspector
+
+var state: State = State.WANDER
+var wander_target: Vector3
+var wander_pause_timer: float = 0.0
+var time_until_nest: float = 10.0
+var hatch_timer: float = 0.0
+var target_nest: Node3D = null
+
 var health_component: DamageSystem.HealthComponent
-var max_hp: float = 30.0  # Low HP so a weapon can kill it
+var max_hp: float = 30.0
 var alive: bool = true
 var damage_area: Area3D
 var weapon_range: float = 2.0
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
-func _ready() -> void:
-	player = get_tree().get_first_node_in_group("player") as Player
-	if not player:
-		print("⚠️ No player found in scene")
+signal laid_egg(spawn_pos: Vector3, nest: Node3D)
 
-	# Initialize health component
+func _ready() -> void:
 	health_component = DamageSystem.HealthComponent.new(
 		max_hp,
-		0.0,          # no shield
-		0.0,          # no shield regen
-		0.0,          # no hp regen
-		{             # armor dictionary
+		0.0, 0.0, 0.0,
+		{
 			DamageSystem.DamageType.PHYSICAL: 0,
 			DamageSystem.DamageType.FIRE: 0
 		},
-		-1,           # use max_hp
-		-1            # no shield
+		-1, -1
 	)
 
-	# Create damage area for weapon attacks
+	# Keep hitbox if weapons detect bodies entering Area3D
 	damage_area = Area3D.new()
 	add_child(damage_area)
-
-	# Set up collision for damage area
-	var shape = BoxShape3D.new()
+	var shape := BoxShape3D.new()
 	shape.size = Vector3(weapon_range, 3.0, weapon_range)
-	var cs = CollisionShape3D.new()
+	var cs := CollisionShape3D.new()
 	cs.shape = shape
 	damage_area.add_child(cs)
-	# cs.owner = damage_area # Removed this line as it might be causing issues or is not necessary for basic functionality
-
 	damage_area.body_entered.connect(_on_damage_area_body_entered)
 
+	time_until_nest = randf_range(hatch_interval_min, hatch_interval_max)
+	_pick_new_wander_target()
+
 func _physics_process(delta: float) -> void:
-	if not player or not alive:
+	if not alive or state == State.DEAD:
 		return
 
-	# --- GRAVITY --- (was never applied before - enemy just floated)
+	_apply_gravity(delta)
+
+	match state:
+		State.WANDER:
+			_process_wander(delta)
+		State.GOING_TO_NEST:
+			_process_going_to_nest()
+		State.HATCHING:
+			_process_hatching(delta)
+
+	move_and_slide()
+
+func _apply_gravity(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	else:
 		velocity.y = -0.1
 
-	var to_player = player.global_position - global_position
+func _process_wander(delta: float) -> void:
+	time_until_nest -= delta
+	if time_until_nest <= 0.0 and _try_claim_nest():
+		state = State.GOING_TO_NEST
+		return
 
-	# Ignore vertical difference so enemy stays on ground
-	to_player.y = 0
+	if wander_pause_timer > 0.0:
+		wander_pause_timer -= delta
+		velocity.x = 0.0
+		velocity.z = 0.0
+		return
 
-	var distance = to_player.length()
+	var to_target := wander_target - global_position
+	to_target.y = 0.0
 
-	look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z), Vector3.UP)
+	if to_target.length() <= 0.6:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		wander_pause_timer = randf_range(wander_wait_min, wander_wait_max)
+		_pick_new_wander_target()
+		return
 
-	if distance > attack_range or attacking:
-		# Move toward player only if not winding up
-		if not attacking:
-			velocity.x = to_player.normalized().x * speed
-			velocity.z = to_player.normalized().z * speed
-		else:
-			velocity.x = 0
-			velocity.z = 0
-		move_and_slide()
-	else:
-		# Stop moving while winding up attack
-		velocity.x = 0
-		velocity.z = 0
-		move_and_slide()
-		# Check for attack cooldown
-		var now = Time.get_ticks_msec() / 1000.0
-		if not attacking and now - last_attack_time >= attack_cooldown:
-			start_attack()
+	_move_toward_xz(wander_target, speed)
 
+func _process_going_to_nest() -> void:
+	if not is_instance_valid(target_nest):
+		_release_nest()
+		state = State.WANDER
+		return
 
-func start_attack() -> void:
-	attacking = true
-	last_attack_time = Time.get_ticks_msec() / 1000.0   # mark cooldown start
-	_attack_async()
+	var to_nest := target_nest.global_position - global_position
+	to_nest.y = 0.0
 
-func _attack_async() -> void:
-	await get_tree().create_timer(attack_speed).timeout
-	do_attack()
-	attacking = false
+	if to_nest.length() <= nest_arrival_distance:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		hatch_timer = hatch_duration
+		state = State.HATCHING
+		return
 
-func do_attack() -> void:
-	# Only apply damage if player is still in range
-	if player and alive and global_position.distance_to(player.global_position) <= attack_range:
-		var attack = DamageSystem.Attack.new(attack_damage, DamageSystem.DamageType.PHYSICAL, 0)
-		player.take_damage(attack)
-		print("💥 Enemy hit player with", attack.damage, "damage")
+	_move_toward_xz(target_nest.global_position, speed)
+
+func _process_hatching(delta: float) -> void:
+	velocity.x = 0.0
+	velocity.z = 0.0
+	hatch_timer -= delta
+
+	if is_instance_valid(target_nest):
+		_face_xz(target_nest.global_position)
+
+	if hatch_timer <= 0.0:
+		var spawn_pos := (target_nest.global_position if is_instance_valid(target_nest) else global_position) + Vector3.UP * 0.25
+		laid_egg.emit(spawn_pos, target_nest)
+		_release_nest()
+		time_until_nest = randf_range(hatch_interval_min, hatch_interval_max)
+		_pick_new_wander_target()
+		state = State.WANDER
+
+func _move_toward_xz(world_pos: Vector3, move_speed: float) -> void:
+	var dir := world_pos - global_position
+	dir.y = 0.0
+	if dir.length_squared() < 0.0001:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		return
+
+	dir = dir.normalized()
+	velocity.x = dir.x * move_speed
+	velocity.z = dir.z * move_speed
+	_face_xz(world_pos)
+
+func _face_xz(world_pos: Vector3) -> void:
+	var flat_target := Vector3(world_pos.x, global_position.y, world_pos.z)
+	if global_position.distance_squared_to(flat_target) > 0.0001:
+		look_at(flat_target, Vector3.UP)
+
+func _pick_new_wander_target() -> void:
+	var angle := randf() * TAU
+	var radius := randf_range(1.5, wander_radius)
+	wander_target = global_position + Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+
+func _try_claim_nest() -> bool:
+	var nests := get_tree().get_nodes_in_group(nest_group)
+	var best_nest: Node3D = null
+	var best_dist := INF
+
+	for node in nests:
+		var nest := node as Node3D
+		if not nest:
+			continue
+		if nest.has_method("is_occupied") and nest.call("is_occupied"):
+			continue
+		var d := global_position.distance_to(nest.global_position)
+		if d < best_dist:
+			best_dist = d
+			best_nest = nest
+
+	if best_nest == null:
+		return false
+
+	target_nest = best_nest
+	if target_nest.has_method("claim"):
+		target_nest.call("claim", self)
+	return true
+
+func _release_nest() -> void:
+	if is_instance_valid(target_nest) and target_nest.has_method("release"):
+		target_nest.call("release", self)
+	target_nest = null
+
+func _spawn_egg() -> void:
+	if egg_scene == null:
+		return
+	var egg := egg_scene.instantiate() as Node3D
+	if egg == null:
+		return
+	get_parent().add_child(egg)
+	egg.global_position = (target_nest.global_position if is_instance_valid(target_nest) else global_position) + Vector3.UP * 0.25
 
 func _on_damage_area_body_entered(body: Node) -> void:
 	if not alive or not body is Player:
 		return
-
-	# Check if this is a weapon item
 	if body.has_method("get_attack"):
 		var attack = body.get_attack()
 		if attack != null:
@@ -123,14 +209,12 @@ func is_alive_for_damage() -> bool:
 func take_damage(attack: DamageSystem.Attack, source: Node = null) -> void:
 	if not alive:
 		return
-
 	health_component.apply_attack(attack)
-	print("💥 Enemy took", attack.damage, "damage (HP:", health_component.hp, ")")
-
 	if health_component.hp <= 0:
 		die()
 
 func die() -> void:
 	alive = false
-	print("☠️ Enemy died.")
+	state = State.DEAD
+	_release_nest()
 	queue_free()
